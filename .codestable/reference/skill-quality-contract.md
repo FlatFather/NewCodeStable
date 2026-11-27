@@ -40,8 +40,8 @@ CodeStable 技能的质量不只看“能完成任务”，还看启动成本、
 
 总入口用于导航与其保留的共享规则；已有明确模块时直接读取该模块。当前任务所需规则在执行相应动作前读取，本轮已读且未变更的内容复用。
 
-路由类技能还必须先执行低成本 probe：确认 `.codestable/` 是否存在、读取 fresh
-generated state 或指定 lane 的最小索引，然后才按需读取 attention、共享约定或具体
+所有技能访问项目资料前先定位目标项目根，接入判据见技能包的 `cs-onboard/project-root.md`，不依赖项目副本。路由类技能只探测该根的接入标记；续作或已有工作命中时读取 fresh
+generated state 或指定 lane 的最小索引，再按需读取 attention、共享约定或具体
 artifact。短回复优先走 continuation predicate；predicate 已给出唯一结论时，不得
 为了“确认一下”再全量扫描其他 lane 或重读体系总览。
 

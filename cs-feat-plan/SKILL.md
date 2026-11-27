@@ -7,12 +7,12 @@ description: feature 流程阶段 2——基于已批准的 `{slug}-design.md` �
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、已批准的 design 与已有 plan / checklist（如有）。
 - **On-demand**：创建或核对路径时读 `.codestable/reference/shared-conventions-core.md`；核对产物职责时读 `.codestable/reference/shared-conventions-feature.md`；生成或更新 checklist 前读 `.codestable/reference/shared-conventions-checklist.md`。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 `cs-feat-design` 负责把"做什么 / 为什么做 / 范围到哪"为人类拍板清楚；`cs-feat-plan` 接手后只做一件事：基于已批准 design 生成 `plan.md` (step source) 与 `checklist.yaml` (status carrier)。其中 checklist 的 `steps` 从 plan 的推进顺序派生，`checks` 从 design 各节约束派生。用户在进入实现前有一个单独的执行计划确认关口。
 

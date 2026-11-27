@@ -7,13 +7,15 @@ description: CodeStable 工作流根入口，介绍体系全貌并把诉求路�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 `cs` 是路由器，不是执行器。启动时遵守“先 probe、后按需读”的两层读取：
 
 - **Fast probe（每次）**：用户原话、`.codestable/` 是否存在；只有续作或已有工作可能性时才读取 `status.json`。
 - **Handoff gate（命中后）**：`.codestable/attention.md` 只在已接入项目且项目约束会影响 handoff 时读取；术语歧义查 `terminology.md`，路径歧义查 `shared-conventions-core.md`，用户要求解释体系时查 `system-overview.md`。
 - **Continuation fast path**：短回复优先调用 `workflow-routing.py`；得到唯一结论后不再扫描其他 lane 或重读体系总览。
 
-**缓存优化**：已经读取过的 probe 结果或命中资料在本轮复用；缺少 `.codestable/` 时直接建议 `cs-onboard`，不尝试读取项目内 CodeStable 文件。
+**缓存优化**：同一项目已经读取过的 probe 结果或命中资料在本轮复用。
 
 `cs` 是 CodeStable 工作流家族的统一入口。用户开口大概率不会指名某个 `cs-xxx`——可能只说"我想加个权限校验"、"这个地方有 bug"、"介绍下 codestable"，甚至只发一个 `cs`。本技能负责接住开放式输入，弄清意图，路由到对的子技能。
 
@@ -28,9 +30,9 @@ description: CodeStable 工作流根入口，介绍体系全貌并把诉求路�
 
 ## 收到调用先做的扫描
 
-读取预算固定为 **probe → 决策 → 命中上下文**，不要为了“心里有数”预读整个仓库：
+项目相关诉求的读取预算固定为 **probe → 决策 → 命中上下文**，不预读整个仓库。只介绍体系时跳过项目探测：
 
-1. **检查接入状态**——只探测 `.codestable/` 顶层；不存在时直接路由 `cs-onboard`。
+1. **检查接入状态**——先定位目标，再探测接入；只有 `not_onboarded` 才建议在该根运行 `cs-onboard`。目标未解析时先补齐定位信息。
 2. **短回复优先**——存在 `status.json` 时运行 `python .codestable/tools/workflow-routing.py .codestable/status.json`；该 helper 会复核 freshness。返回 `continue` 就使用唯一候选直接 handoff，返回 `ask_user` 就列候选，返回 `inspect_canonical` 才读取对应的单个 lane / artifact。
 3. **普通具体诉求**——先根据用户原话匹配路由表；新 feature / issue / refactor 直接交给 lane 路由技能，不在根入口 `Glob` 全部 features、issues、roadmap，也不替下游预读代码。
 4. **介绍或歧义**——只有用户要求项目专属体系说明时读取 `system-overview.md`；只有路由受项目约束、冲突或缺口影响时读取 attention 与相关 shared conventions。
@@ -75,7 +77,7 @@ CodeStable 把开发活动建模成 **7 个实体 + 3 个流程**，所有产物
 
 | 用户说什么 / 想做什么 | 路由到 |
 |---|---|
-| 仓库还没有 `.codestable/` | **先 `cs-onboard`**——所有其他 cs-* 都依赖这个目录 |
+| 已确认的目标项目根没有 `.codestable/` | **在该根先运行 `cs-onboard`** |
 | 想法还模糊 / "有想法没想清楚" / "先聊聊" / "不知道是不是新功能" | `cs-brainstorm`（分诊后路由到 design / feature-brainstorm 落盘 / roadmap） |
 | 新功能 / "加个 X" / "实现 XX" | `cs-feat`（路由 design / ff / impl / accept） |
 | BUG / 异常 / 报错 / "这里不对" / "文档错了" | `cs-issue`（路由 report / analyze / fix） |
@@ -103,7 +105,7 @@ CodeStable 把开发活动建模成 **7 个实体 + 3 个流程**，所有产物
 
 ### 仓库还没接入
 
-任何 cs-* 流程但 `.codestable/` 不存在 → 说明这一点建议**先 `cs-onboard`**。不要直接路由到 cs-feat / cs-issue——它们的 SKILL.md 都假设 `.codestable/` 已存在。
+只有确认目标项目为 `not_onboarded`，才建议**先 `cs-onboard`**，并在建议中写出目标根。已有 `.codestable/` 但缺启动文件时，说明具体缺项，不重新接入。
 
 ### 大需求被误当成 feature
 
@@ -192,4 +194,4 @@ CodeStable 把开发活动建模成 **7 个实体 + 3 个流程**，所有产物
 - **不替子技能做决策**——不在本技能做 brainstorm 分诊，不判 cs-arch 走哪个模式
 - **不一次推荐多个技能**——每次只指一条路；两个独立诉求分两轮
 - **不重复体系总览细节**——`.codestable/reference/system-overview.md` 才是权威完整版
-- **不绕过 `cs-onboard`**——仓库没接入就先 onboard
+- **不误触发 `cs-onboard`**——未定位目标、已接入或只缺启动文件都不等于未接入

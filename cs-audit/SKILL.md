@@ -7,12 +7,12 @@ description: 系统审计——从代码中主动发现 bug 隐患、安全漏�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、用户指定的审计范围与其中的代码证据。
 - **On-demand**：创建审计产物时读 `.codestable/reference/shared-conventions-core.md`；检索已有沉淀时读 `.codestable/reference/shared-conventions.md` 第 5 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 `cs-issue` 等你报 bug，`cs-refactor` 等你指优化点，`cs-explore` 等你提问题——但"我也不知道哪有问题，你先扫一遍看看"这个诉求没人接。`cs-audit` 补上这块：**在用户限定的范围内主动扫描，产出一份按严重度 × 性质交叉分类的发现清单**。
 

@@ -7,12 +7,12 @@ description: 把"大到塞不进单个 feature"的需求做成完整事前规划
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、用户目标与本次更新的 roadmap / items（如有）。
 - **On-demand**：创建或核对路径时读 `.codestable/reference/shared-conventions-core.md`；定义条目状态或关联 feature 时读 `.codestable/reference/shared-conventions-roadmap.md`；检索沉淀时读 `.codestable/reference/shared-conventions.md` 第 5 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 `.codestable/roadmap/` 是项目的"规划层"——每个子目录承载一块大需求，主文档由三块构成：
 

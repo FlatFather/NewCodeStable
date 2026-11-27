@@ -7,12 +7,14 @@ description: 写或更新对外指南文档——开发者指南（dev-guide）�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 先确认读者任务和目标文档，再读取支持该任务的最小事实源：
 
 - **Hard-required**：目标读者、用户任务、现有同 component guide 的索引，以及当前产品 / 代码的公开行为。
 - **On-demand**：attention 只在 docs 路径、构建或发布约束命中时读取；核对路径时读 `.codestable/reference/shared-conventions-core.md`，核对 frontmatter 时读 `.codestable/reference/shared-conventions.md` 第 1 节；feature、architecture、libdoc、trick 和 UI 只读取与目标章节直接相关的部分。
 
-**缓存优化**：本轮已确认的文档候选、公开行为和术语复用；缺 `.codestable/` 时提示先补齐或运行 `cs-onboard`。
+**缓存优化**：本轮已确认的同项目文档候选、公开行为和术语复用。
 
 代码解决问题，文档让别人能用它解决问题。spec 记录"做了什么、为什么这么做"，但下游开发者和终端用户不需要、也不应该读 spec——他们需要面向自己角色的、可发布的指南。guidedoc 就是从 spec 和代码出发写成读者真正能用的指南。
 

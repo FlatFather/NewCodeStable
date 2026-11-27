@@ -7,12 +7,12 @@ description: 想法还模糊时的讨论入口，做分诊后路由到 feature-d
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、用户想法与本次继续讨论的已有草稿（如有）。
 - **On-demand**：创建草稿时读 `.codestable/reference/shared-conventions-core.md`；交接 feature 或 roadmap 时分别读 `.codestable/reference/shared-conventions-feature.md` 或 `.codestable/reference/shared-conventions-roadmap.md`。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 brainstorm 是"讨论层"统一入口，也是 feature 语义流程 **Stage 0（需求澄清）的深化入口**。它不是所有 feature 的必经技能：`cs-feat` 已内置轻量分诊，需求清楚时可直接进入 `cs-feat-design`；需求模糊或用户明确想 grill 时才进入本技能。case 3 / case 4 的出口是 roadmap，不留在单 feature 主线。
 

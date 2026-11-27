@@ -7,12 +7,12 @@ description: 把已拍板的技术选型、架构决定、长期约束、编码�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、已拍板的决定与用户指定的既有决策（如有）。
 - **On-demand**：创建或核对命名时读 `.codestable/reference/shared-conventions-core.md`；查重、起草或取代决策前读 `.codestable/reference/shared-conventions.md` 第 1、5-6 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 项目里"有意做出的选择"——技术选型 / 架构决定 / 长期约束 / 编码规约——特别容易丢失。它不会触发报错、没人会注意到它消失，但消失代价很具体：
 

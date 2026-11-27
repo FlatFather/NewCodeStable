@@ -7,12 +7,12 @@ description: refactor 流程的超轻量通道——直接识别 1-3 条低风�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、目标代码与 fastforward 共享合同中的当前 lane 判据。
 - **On-demand**：写代码或收尾时分别读 `.codestable/reference/shared-conventions.md` 第 7、3-4 节；需要标准 lane 产物时按共享合同转入 `cs-refactor`。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 用户说"优化一下这个函数"而改动明显很小（单函数变长、组件里抽个 composable、一段重复代码合并）时走完整三阶段太重。fastforward 让 AI 像平时一样直接改但守住底线——行为等价、引用经典方法、跑测试自证。
 

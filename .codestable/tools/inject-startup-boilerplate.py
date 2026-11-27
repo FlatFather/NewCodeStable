@@ -19,7 +19,7 @@ CACHE_OPTIMIZATION = """
 """.strip()
 
 CHECK_RULE = """
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
+**检查规则**：按技能包内的 `cs-onboard/project-root.md` 确认目标项目根后，再检查该根的接入状态。
 """.strip()
 
 

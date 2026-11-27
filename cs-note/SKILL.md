@@ -7,7 +7,9 @@ description: 把"短到不值得起一份文件、但 AI 每次启动 CodeStable
 
 ## 启动必读
 
-开始任何判断或动作前，先检查 `.codestable/attention.md`：存在就读取；缺 `.codestable/` 就提示先运行 `cs-onboard`；只有 attention.md 缺失时，本技能可以先创建固定分节骨架再写入。不要回退到外部 AI 入口文件。
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
+在已确认的项目根检查 `.codestable/attention.md`：存在就读取；目录有效但只缺 `attention.md` 时，本技能可以先创建固定分节骨架再写入。不要回退到外部 AI 入口文件。
 
 cs-learn / cs-trick / cs-decide 产出独立 markdown 文件，**通过检索**被读到；`.codestable/attention.md` 是 CodeStable 技能启动时的**强制必读**上下文。这两类信息归宿不同——本技能专管后者：把"短、稳、每次都要知道"的碎片追加到 attention 文件里。
 
@@ -51,8 +53,8 @@ cs-learn / cs-trick / cs-decide 产出独立 markdown 文件，**通过检索**�
 
 目标文件固定为 `.codestable/attention.md`。不再兼容 `AGENTS.md` / `CLAUDE.md` / `.cursorrules` 等外部 AI 工具入口。
 
-- `.codestable/` 不存在 → 本仓库还没接入 CodeStable，先提示用户运行 `cs-onboard`
-- `.codestable/attention.md` 不存在 → 视为骨架缺失，先创建最小骨架再写入
+- 接入检查为 `not_onboarded` → 提示用户在目标项目运行 `cs-onboard`
+- `.codestable/` 是有效目录且 `attention.md` 确实不存在 → 先创建最小骨架再写入；路径异常或读取失败时不覆盖
 - `AGENTS.md` / `CLAUDE.md` 即使存在也不读取、不写入、不询问用户偏好
 
 attention.md 是 CodeStable 自己的启动注意事项入口，价值来自所有 CodeStable 技能都明确要求读取它，而不是依赖外部工具的自动注入。
@@ -101,7 +103,7 @@ attention.md 是 CodeStable 自己的启动注意事项入口，价值来自所�
 
 ### 2. 确认 attention 文件
 
-检查 `.codestable/attention.md`。缺 `.codestable/` 就停止并提示先 `cs-onboard`；只缺 `attention.md` 就创建本技能的固定分节骨架。
+按「目标文件」的规则检查已确认项目根下的 `.codestable/attention.md`。
 
 ### 3. 找位置：分节归类 + 查重
 

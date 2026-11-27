@@ -7,12 +7,12 @@ description: 维护 `.codestable/architecture/` 这份只记现状的系统地�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、本次目标架构文档与待核对的现状证据。
 - **On-demand**：创建或核对路径时读 `.codestable/reference/shared-conventions-core.md`；检索相关沉淀时读 `.codestable/reference/shared-conventions.md` 第 5 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 `.codestable/architecture/` 是项目"地图"——design 写方案前读它定位、issue-analyze 做根因时读它理解模块边界、新人读它知道系统大致长什么样。本技能是"起草 / 刷新 / 体检"三件事的统一入口。
 

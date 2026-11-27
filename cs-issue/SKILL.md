@@ -7,13 +7,15 @@ description: 修 bug 的子流程入口，把"发现问题"走到验证修复闭
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 `cs-issue` 只做问题分类和阶段路由；先确认“新问题还是现有 issue 续作”，再读取命中资料：
 
 - **Fast probe（每次）**：用户问题；若是短回复、带 issue slug 或明确说“继续”，再读取 fresh `status.json` 或指定 issue 目录的最小索引。
 - **Handoff gate（命中后）**：`.codestable/attention.md` 在要进入具体 issue 工作前读取；命名 / 目录语义不清时查 `shared-conventions-core.md`，状态冲突时查 `workflow-contract-authority.md`，解释路径判据时查 `terminology.md` 第 4 节。
 - **不在路由层定位根因**：代码、日志、architecture、requirements 与 compound 由 report / analyze / fix 在路径确定后按需读取；路由层不得为猜根因而全仓扫描。
 
-**缓存优化**：本轮已验证的 candidate、freshness 与 attention 复用；attention 缺失时提示先补齐或运行 `cs-onboard`。
+**缓存优化**：本轮已验证的同项目 candidate、freshness 与 attention 复用。交接时连同 issue 阶段传递 `PROJECT_ROOT`。
 
 修 bug 直觉是"找到错的地方改了完事"，但这个直觉路径反复制造同样的麻烦：
 

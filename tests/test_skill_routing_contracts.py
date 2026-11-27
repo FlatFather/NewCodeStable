@@ -21,6 +21,14 @@ def text(path: str) -> str:
 
 
 class SkillRoutingContractTests(unittest.TestCase):
+    def test_every_skill_checks_project_root_before_loading_startup_files(self):
+        boilerplate = text(".codestable/reference/boilerplate/startup-check.md")
+        project_gate = boilerplate.split("## 启动必读\n\n", 1)[1].strip()
+        for path in sorted(REPO_ROOT.glob("cs*/SKILL.md")):
+            with self.subTest(skill=path.parent.name):
+                startup = path.read_text(encoding="utf-8").split("## 启动必读\n\n", 1)[1]
+                self.assertEqual(project_gate, startup.split("\n\n", 1)[0])
+
     def test_shared_fastforward_contract_has_one_authoritative_definition(self):
         sections = []
         for skill in ("cs-feat-ff", "cs-refactor-ff"):

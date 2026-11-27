@@ -7,12 +7,12 @@ description: feature 流程技术阶段 4——在同一技能内承载语义 Ve
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、当前 feature 的 design / plan / checklist 与验收证据。
 - **On-demand**：核对路径时读 `.codestable/reference/shared-conventions-core.md`；核对产物职责和 checklist 时分别读 `.codestable/reference/shared-conventions-feature.md` 与 `.codestable/reference/shared-conventions-checklist.md`；有关联 roadmap 才读 `.codestable/reference/shared-conventions-roadmap.md`；Ship 收尾时读 `.codestable/reference/shared-conventions.md` 第 3-4 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 代码已经写完，但流程没结束。本阶段只适用于标准 `design + plan + checklist` feature，并在语义上分为两道关口：**先 Verify，后 Ship**。Verify 做两件，缺一不可：
 

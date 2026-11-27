@@ -7,12 +7,12 @@ description: 代码优化的子流程入口，处理"行为不变、结构变"�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、用户指定范围与当前 refactor 阶段产物（如有）。
 - **On-demand**：创建或核对路径时读 `.codestable/reference/shared-conventions-core.md`；生成或推进 checklist 前读 `.codestable/reference/shared-conventions-checklist.md`；检索沉淀、写代码、收尾时分别读 `.codestable/reference/shared-conventions.md` 第 5、7、3-4 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 AI 自己重构有两个稳定失败模式：一是不知道模块真实需求和约束，改出来的东西功能不等价；二是一次吞掉的范围超过上下文承载，改到后面忘了前面的约束。这流程在"想优化"和"动手改"之间塞了扫描清单 + 方法库，让 AI 只接自己能稳定做对的活。
 

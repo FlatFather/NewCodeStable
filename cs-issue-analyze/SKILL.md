@@ -7,12 +7,12 @@ description: issue 流程阶段 2——读 report + 读代码定位根因、评�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、已确认的 report 与定位根因所需的代码证据。
 - **On-demand**：创建或核对路径时读 `.codestable/reference/shared-conventions-core.md`；检索既有沉淀时读 `.codestable/reference/shared-conventions.md` 第 5 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 用户已把问题描述清楚，你的活是**通过实际读代码找根因**——不是脑子里推断、不是在报告基础上猜。读代码是核心动作，跳过它写出来的分析没价值。
 

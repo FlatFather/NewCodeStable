@@ -7,12 +7,12 @@ description: 对仓库做定向代码探索并把"提问→读代码→得结论
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、本次探索问题与相关代码证据。
 - **On-demand**：创建或核对命名时读 `.codestable/reference/shared-conventions-core.md`；查重或写入探索文档前读 `.codestable/reference/shared-conventions.md` 第 1、5-6 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 同一个问题第一次花两小时查代码，第二次应该五分钟内找到答案——前提是第一次做完留下证据化的记录。cs-explore 把"提问 → 读代码 → 得结论"沉淀成可检索的探索文档。
 

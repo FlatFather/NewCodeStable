@@ -7,12 +7,12 @@ description: 维护 `.codestable/requirements/` 下的能力愿景文档。三�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、目标能力与相关的既有 requirement / VISION 索引。
 - **On-demand**：创建或核对路径时读 `.codestable/reference/shared-conventions-core.md`；核对共享元数据或检索沉淀时分别读 `.codestable/reference/shared-conventions.md` 第 1 或 5 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 `.codestable/requirements/` 是项目的"能力清单"——每份描述**一个能力因什么问题而产生、怎么解决、边界在哪**，写成人话非技术读者也能看懂。架构文档讲"怎么搭"，需求文档讲"为什么要有"。
 

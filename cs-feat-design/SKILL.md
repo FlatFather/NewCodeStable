@@ -7,12 +7,12 @@ description: feature 流程阶段 1——为新功能起草 {slug}-design.md 作
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、用户目标与当前 feature 草稿或已确认输入。
 - **On-demand**：创建或核对路径时读 `.codestable/reference/shared-conventions-core.md`；起草 design 或核对 intent 职责时读 `.codestable/reference/shared-conventions-feature.md`；从 roadmap 起头才读 `.codestable/reference/shared-conventions-roadmap.md`；检索沉淀时读 `.codestable/reference/shared-conventions.md` 第 5 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 这一阶段的产出是一份方案文件 `{slug}-design.md`。design 继续是范围与约束的唯一方案源；后续由 `cs-feat-plan` 基于已批准 design 生成 `{slug}-plan.md` 与 `{slug}-checklist.yaml`。
 

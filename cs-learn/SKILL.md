@@ -7,12 +7,14 @@ description: 把踩过的坑或好做法沉淀成可检索的 learning 文档，
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 先定位经验的来源和既有 learning，再决定写什么：
 
 - **Hard-required**：用户提供的经验 / 已完成 artifact，以及 `.codestable/compound/` 的目标索引或用户点名的既有 learning。
 - **On-demand**：attention 仅在经验可能成为全局启动约束时读取；核对命名时读 `.codestable/reference/shared-conventions-core.md`，核对 frontmatter、归档或 supersede 时读 `.codestable/reference/shared-conventions.md` 第 1、5-6 节；代码、issue、feature 只读取能验证该经验的最小片段。
 
-**缓存优化**：本轮已查过的候选、来源和结论复用；缺 `.codestable/` 时提示先补齐或运行 `cs-onboard`。
+**缓存优化**：本轮已查过的同项目候选、来源和结论复用。
 
 每次做 feature 或修 issue 都会留下 spec 文件。但 spec 记录的是"做了什么"和"怎么做的"，**不会记录"踩了什么坑"和"发现了什么更好的做法"**。没有沉淀的团队总在重复解决同一个问题。
 

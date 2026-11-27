@@ -11,6 +11,8 @@ description: 把新仓库或有零散文档的仓库接入 CodeStable 体系，�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 onboard 的对象可能尚未有 `.codestable/`，因此不要把项目内 attention 或共享约定当成
 启动前提。先读取：
 
@@ -64,14 +66,14 @@ onboard 的对象可能尚未有 `.codestable/`，因此不要把项目内 atten
 
 **先检查一次现状**：
 
-1. **检查 `.codestable/`**：不存在 → 空仓库候选；存在但不完整 → 迁移（部分补齐）
+1. **确认接入状态**：`not_onboarded` → 扫描文档以区分空仓库与迁移；`incomplete` → 只处理明确的骨架缺项；`ready` → 告知已接入，只有用户明确要求刷新共享资产、修复具体缺项或迁移文档时才继续；`unresolved` / `error` → 先解决定位或检查失败，不扫描或初始化父目录。
 2. **旧 CodeStable兼容** CodeStable 经过多次改名，从 easysdd 到 codestable 再到 .codestable，如果遇到旧版目录，提示用户：
 
    > 检测到旧版 CodeStable 目录 `{检测到的目录名}`。建议直接 `git mv {检测到的目录名} .codestable`，结构 / frontmatter 完全兼容，rename 后即用。要我执行吗？
 
    同意 → 对检测到的实际目录名执行 `git mv {检测到的目录名} .codestable`（旧版目录名可能是 `easysdd` 或 `codestable`，以实际检测结果为准），按迁移路径走（这时只需补齐可能缺失的 `attention.md`、`tools/` 和 `reference/`）。想保留旧目录 → 告诉他子技能只读 `.codestable/`，旧目录不会被读；按空仓库路径走新骨架
 
-3. **Glob 全仓库 `.md`**（排除 `node_modules/` `.git/`）：根目录 `DESIGN.md` / `ARCHITECTURE.md` / `SPEC.md` / `README.md`；`docs/` `doc/` `design/` `spec/` `wiki/`；现有 `.codestable/` 下文件
+3. **Glob 目标仓库 `.md`**（排除 `node_modules/`、`.git/` 与独立的嵌套项目）：根目录 `DESIGN.md` / `ARCHITECTURE.md` / `SPEC.md` / `README.md`；`docs/` `doc/` `design/` `spec/` `wiki/`；现有 `.codestable/` 下文件
 4. **检查 `.codestable/attention.md`**：缺失则列为骨架待补齐项
 5. **汇报扫描结论**：找到的相关文档（列路径）+ 走哪条路径 + 判断依据 + 不确定项
 

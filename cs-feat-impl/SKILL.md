@@ -7,12 +7,12 @@ description: feature 流程阶段 3——按 `{slug}-plan.md` 与 `{slug}-checkl
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、已批准的 design / plan 与当前 checklist。
 - **On-demand**：核对路径时读 `.codestable/reference/shared-conventions-core.md`；产物职责不清时读 `.codestable/reference/shared-conventions-feature.md`；推进 checklist 前读 `.codestable/reference/shared-conventions-checklist.md`；写代码前读 `.codestable/reference/shared-conventions.md` 第 7 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 到这一步用户已经在方案上签过字了，你的活是把方案变成代码。容易出问题的不是写代码本身，而是**实现路上发现方案没覆盖到的情况时怎么办**——硬冲下去就把方案当摆设了。下面整套规则就是为了让"停下来"成为默认动作。
 

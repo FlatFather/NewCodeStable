@@ -18,6 +18,7 @@
 - source→destination 映射以 `shared-asset-manifest.yaml` 为准
 - repo-local copy 应与 source 在语义上保持对齐
 - parity 只对 manifest-declared assets 严格生效；repo-local 额外脚本不自动纳入共享资产合同
+- 项目定位发生在 onboard 之前，使用随技能安装的 `cs-onboard/project-root.md` 和 `cs-onboard/scripts/probe-project.py`，不从待检查项目读取或同步
 
 ## Canonical Form
 

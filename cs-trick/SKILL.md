@@ -7,12 +7,12 @@ description: 把可复用的编程模式 / 库用法 / 技术技巧整理成处�
 
 ## 启动必读
 
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
+
 - **Hard-required**：`.codestable/attention.md`、本次技巧的可追溯来源与用户指定的既有 trick（如有）。
 - **On-demand**：创建或核对命名时读 `.codestable/reference/shared-conventions-core.md`；查重、起草或取代技巧前读 `.codestable/reference/shared-conventions.md` 第 1、5-6 节。
 
 **缓存优化**：本轮已读且未变更的材料直接复用；未命中条件的按需材料不读。
-
-**检查规则**：attention.md 缺失时，提示先补齐或运行 `cs-onboard`。
 
 cs-trick 是面向问题的**处方性参考库**，回答：**要做 X，经过验证的正确做法是什么？** 不需要触发事件，任何时候发现值得沉淀的模式或用法都可以直接写。
 

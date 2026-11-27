@@ -1,16 +1,8 @@
 <!--
-本文件是所有 CodeStable skill 的"启动必读"段落权威来源。
-
-修改本文件后，需要同步到所有 skill 的 SKILL.md（通常在第 8-10 行）。
-
-同步命令示例：
-grep -l "## 启动必读" */SKILL.md | xargs -I {} sed -i '' '8,10c\
-## 启动必读\
-\
-开始任何判断或动作前，先读取 `.codestable/attention.md`；缺失则视为骨架不完整，提示先补齐或运行 `cs-onboard`，不要回退到外部 AI 入口文件。
-' {}
+本文件维护各 CodeStable 技能「启动必读」中的共用项目定位段落。
+接入判据以技能包的 cs-onboard/project-root.md 为准，各技能保留自己的读取预算。
 -->
 
 ## 启动必读
 
-开始任何判断或动作前，先读取 `.codestable/attention.md`；缺失则视为骨架不完整，提示先补齐或运行 `cs-onboard`，不要回退到外部 AI 入口文件。
+**项目定位**：读取项目文件前，按技能包内的 `cs-onboard/project-root.md` 确认或复用 `PROJECT_ROOT` 并检查接入。以下项目路径均相对于该根。
