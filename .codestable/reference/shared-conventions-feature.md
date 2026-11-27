@@ -29,8 +29,8 @@ archive 是历史证据，不是新的活跃 lane。若要重开，先移回
 ### 四类产物各写什么
 
 - **`{slug}-intent.md`**：仅在初始化模式或用户主动先写半成品方案时出现。它记录 design 前的需求概要 / 大致做法 / 相关数据结构，是 feature 的 **pre-design seed**；后续由 `cs-feat-design` 读取并消化进正式 design，不作为 implement / acceptance 的输入。
-- **`{slug}-design.md`**：范围、术语、成功标准、关键决策、流程级约束、挂载点、推进策略切片。它是 feature 的 **scope source**，也是唯一方案源。
-- **`{slug}-plan.md`**：标准 feature 必备。承接已批准 design，展开详细执行顺序、每步退出信号、验证路径、风险与缓解。它是 feature 的 **step source**，不能反向改 scope。frontmatter 固定为 `doc_type / feature / design / status`；正文固定包含"执行目标 / 分步计划 / 风险与回退 / 与 checklist 的映射"四节。
+- **`{slug}-design.md`**：范围、术语、成功标准、基于现有代码的模块归属和关键决策、领域及流程级约束、挂载点、推进策略切片。它是 feature 的 **scope source**，也是唯一方案源。
+- **`{slug}-plan.md`**：标准 feature 必备。承接已批准 design，展开详细执行顺序、每步设计依据、经核实的代码落点、退出信号、验证路径、风险与缓解。它是 feature 的 **step source**，不能反向改 scope。frontmatter 固定为 `doc_type / feature / design / status`；正文固定包含"执行目标 / 分步计划 / 风险与回退 / 与 checklist 的映射"四节。
 - **`{slug}-checklist.yaml`**：标准 feature 必备。机器可读状态载体，记录 `steps` / `checks` 及状态变化。它是 **status carrier**，不是 narrative plan。
 - **`{slug}-acceptance.md`**：对照 design / plan（若存在）/ checklist 做核验，并回写 architecture / requirement / roadmap。它是 **verification sink**。
 

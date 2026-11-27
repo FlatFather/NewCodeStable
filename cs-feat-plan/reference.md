@@ -28,10 +28,12 @@ status: draft
 
 ### Step 1 — {步骤标题}
 - **目标**：{这一步要达成什么}
-- **触碰范围**：{文件 / 模块 / 文档路径，允许是高层级}
+- **设计依据**：{已批准 design 的章节或决策编号}
+- **代码落点**：{已有路径/符号及接入点；拟新增项注明归属位置和参照}
+- **依赖**：{需要的既有契约或已完成步骤；无依赖可省略}
 - **关键判断点**：{这一步里唯一容易分叉的地方一句话说清楚——不写代码，只写"遇到 X 情况怎么选"}
 - **退出信号**：{什么现象代表这一步完成}
-- **验证**：{grep / 命令 / 手工检查 / 类型系统 / 测试}
+- **验证**：{项目现有命令或测试入口 + 预期结果；结构检查可用架构测试或针对性 diff 审查}
 
 ### Step 2 — ...
 
@@ -55,7 +57,7 @@ evidence_contract: v1
 
 steps:
   - id: step-1
-    action: "{paradigm 维度的切片}：{动作描述}"
+    action: "{plan 中的可验证切片及动作}"
     exit_signal: "{退出信号，可独立验证}"
     verification:
       method: command | typecheck | test | grep | manual
@@ -69,7 +71,7 @@ steps:
 checks:
   - id: check-1
     item: "{检查项描述}"
-    source: 名词契约 | 编排骨架 | 流程级约束 | 挂载点 | 范围守护 | 验收场景
+    source: "{design 章节 / 决策 / 场景}"
     verification:
       method: command | typecheck | test | grep | manual
       expected: "{期望观察结果}"
@@ -89,6 +91,13 @@ checks:
 
 - `plan.md` 只承接 approved design，不重复需求摘要与术语表
 - `checklist.yaml` 从 design + plan 共同派生
-- `steps` 粒度是 paradigm 维度，不写 file:line / 函数级
+- `steps` 与 plan 的可验证切片一一对应，不重复正文的代码落点或函数级细节
 - `checks` 不允许编造 design 里不存在的条目
 - `id` 必须在当前 checklist 内稳定且唯一，后续回写不得因排序改变含义
+
+## 5. 示例：沿现有导入入口添加预览
+
+以下为示意路径，不是目标项目事实。假设 design 1.5 已核实 `settlement/import_service` 是用例入口、`settlement/validation` 拥有校验规则；决策 D1 复用校验，预览不得进入提交写入路径，也不新增平行规则。
+
+- **Step 1 — 在既有导入用例接通一个预览场景**：按 D1 在校验后的已批准挂载点返回预览结果，不调用写入契约。沿现有导入集成测试入口验证本步：预览返回校验结果且存储无变化，正式导入行为仍与原测试一致。
+- **派生检查**：`source: "D1 / design §3"`；分别核对预览不写入、正式导入回归通过。不要以“预览层已搭好”或“采用策略模式”作为退出信号。

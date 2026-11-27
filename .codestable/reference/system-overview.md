@@ -93,29 +93,11 @@ AI 最常见的问题是一口气铺几百行代码才让人看——等发现�
 
 这些阶段顺序、active workflow truth source、continuation-first 边界都以 `workflow-contract.md` 及其模块为准；本文件只保留体系级摘要。
 
-### 复用优先机制（2026-06-15 新增）
+### 贴合现有结构的 feature 设计
 
-CodeStable 建立"**复用优先、扩展为主、新增为辅**"的文化，通过三大支柱防止 AI 倾向新增而忽略扩展现有代码：
-
-**支柱 1：design 前强制复用分析**
-- `cs-feat` 增加"扩展 vs 新增"分诊，识别扩展场景
-- `cs-feat-design` 启动检查第 3 条：强制搜索相关代码并产出复用清单
-- 复用清单格式：可直接复用 / 可扩展后复用 / 不可复用（需新增）
-
-**支柱 2：design 第 1.5 节"复用与扩展策略"**
-- 必填章节，基于复用清单选择策略：复用为主 / 扩展为主 / 新增为主
-- 选择"新增为主"时，必须对每个"可扩展"项说明不扩展理由
-- `cs-feat-plan` 验证策略，扩展场景使用专用 plan 模板
-
-**支柱 3：accept 复用策略审查**
-- `cs-feat-accept` 验收报告第 2.5 节：复用策略审查
-- 验证策略执行、核对复用清单、主动检查过度新增
-- 发现遗漏的复用机会 → 记入"遗留 - 后续优化"
-
-**预期效果**：
-- 复用分析覆盖率：0% → 100%（强制）
-- 新增 vs 扩展比例：8:2 → 3:7
-- AI 主动发现复用点，减少用户手动指出
+- `cs-feat-design` 从真实调用链确认模块归属、领域规则和扩展点，再选择复用、扩展或隔离新增；有实际变化点才比较设计模式。
+- `cs-feat-plan` 核对已批准 design 的代码落点，按可独立验证的切片写步骤，把领域和结构约束落到 checklist。
+- `cs-feat-accept` 核对实际落点、依赖方向与领域规则；不以复用比例或模式名称代替验证。
 
 此外，本仓库内 skills 统一采用 **continuation-first**；规范性定义见 `.codestable/reference/workflow-contract-continuation.md`，lane-facing 摘要见 `.codestable/reference/workflow-continuation.md`。
 

@@ -64,12 +64,12 @@ frontmatter：`doc_type=feature-design` / `feature` 一致 / `status=approved` /
 ### 2. {slug}-checklist.yaml 在不在
 
 - 文件存在，`feature` 字段一致
-- `steps` 非空（design 已产出，paradigm 维度切片，4-8 步）；`checks` 非空
+- `steps` 非空且与 plan 的可验证切片对应；`checks` 非空
 - 不存在 → 退回 `cs-feat-plan` 生成；design 不负责 plan/checklist
 
 ### 3. 把上下文读全
 
-- 方案 doc 全文（标准 design 重点：第 1 节、2.1/2.2/2.3/2.4、3）
+- 方案 doc 全文（标准 design 重点：第 1 / 1.5 节、2.1/2.2/2.3/2.4、3）
 - `{slug}-checklist.yaml`、需求来源（用户描述 + brainstorm note）、`.codestable/attention.md`
 - 标准 feature：把 `{slug}-plan.md` 与 design 一起读全；plan 是 detailed step source，checklist 是状态载体；当 feature 命中标准主线时，plan 不再是抽象占位词，而是必须存在的真实输入，缺失时当前实现阶段必须停下并退回 `cs-feat-plan` 生成
 - 第 2.1 节接口示例的来源位置——读相关函数即可
@@ -104,6 +104,8 @@ frontmatter：`doc_type=feature-design` / `feature` 一致 / `status=approved` /
 ### 严格按 steps 顺序走
 
 按 `steps` 列表顺序执行，不合并、不跳。每完成一步立即把 status `pending` → `done`。
+
+沿 plan 中核实的模块和契约实施。内部函数和测试写法可按现场决定；若实际代码迫使变更职责归属、依赖方向、领域不变量或已批准的扩展契约，停下回 design，而不是就近补分支。
 
 最常见违规是"顺手把下一步也做了"——每步都对应独立可验证的退出信号，两步合做意味着出问题时不知道是哪一步引入的、回滚也回不到干净中间态。
 
